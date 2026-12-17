@@ -6,7 +6,7 @@
 
 **Transform Data into Insights Through Natural Conversation**
 
-[![Version](https://img.shields.io/badge/version-4.1.0-blue.svg)](https://github.com/HimanshuSingh-966/DataLix-AI/releases)
+[![Version](https://img.shields.io/badge/version-4.1.5-blue.svg)](https://github.com/HimanshuSingh-966/DataLix-AI/releases)
 [![Better Stack Badge](https://uptime.betterstack.com/status-badges/v1/monitor/2srpm.svg)](https://uptime.betterstack.com/?utm_source=status_badge)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org)
@@ -626,6 +626,25 @@ The FastAPI backend runs as a Render Web Service; the React app is served as a s
 - ✅ Confirm `https://<render-service>.onrender.com/health` returns healthy
 - ✅ Sign up, upload a dataset, and send a chat message end-to-end
 - ⚠️ Render free tier sleeps after inactivity — the first request after idle takes ~30–60s (the app shows a cold-start banner)
+
+### 🖥️ Self-Hosted VM (systemd + nginx) + Vercel Frontend
+
+Run the backend as a systemd service on any Linux VM (e.g. Oracle Cloud), reverse-proxied by nginx with Let's Encrypt TLS, while the frontend stays on Vercel. The generic scripts in `deploy/` handle one or many projects on the same VM, each on its own port.
+
+```bash
+# One-time, after creating /opt/<project>/backend/.env by hand:
+sudo ./deploy/setup.sh --project datalix --port 8001 --domain datalix.duckdns.org \
+  --source-dir /opt/datalix/python_backend --export-dir datalix_exports
+
+# Later updates:
+./deploy/deploy.sh --project datalix --source-dir /opt/datalix/python_backend --git
+```
+
+- Backend binds `127.0.0.1` only; nginx is the sole public entry point.
+- `.env` lives on the server only (mode 600), never in git.
+- Open TCP 80 and 443 in the cloud provider's firewall (Oracle Cloud Security List).
+- Point `vercel.json`'s `/api/*` rewrite at the VM domain.
+- Full details: [`deploy/README.md`](./deploy/README.md)
 
 ### 🐳 Docker Deployment
 
