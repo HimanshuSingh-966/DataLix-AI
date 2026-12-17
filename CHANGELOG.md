@@ -4,6 +4,26 @@ All notable changes to DataLix AI are documented in this file.
 
 ---
 
+# DataLix AI v4.1.5
+
+**Release Date:** December 17, 2026
+**Status:** Production Ready
+
+## 🚀 Added
+
+- **Self-hosted deployment toolkit** (`deploy/`) — generic systemd + nginx provisioning scripts for running the FastAPI backend as a service on a plain Linux VM, with the frontend staying on Vercel:
+  - `setup.sh` — one-time per-project setup: service user, `/opt/<project>/backend`, venv, systemd unit, nginx vhost, Let's Encrypt certificate, health check
+  - `deploy.sh` — code updates: optional `git pull --ff-only`, rsync, dependency install, service restart, health check
+  - `api.service.tpl` / `nginx-site.tpl` — templated unit and vhost, rendered with `envsubst`
+  - Parameterized by `--project`, `--port`, `--domain`, so one script set serves every project on the same VM on different ports
+  - Secrets stay server-side: `.env` is never copied by rsync and is required to exist before setup runs
+
+## 📝 Changed
+
+- README deployment section documents the self-hosted VM option alongside Render and Docker
+
+---
+
 # DataLix AI v4.1.0 — "See, Don't Destroy"
 
 **Release Date:** July 26, 2026
