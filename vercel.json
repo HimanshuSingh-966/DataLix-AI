@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://datalix-python-backend.onrender.com/:path*"
+      "destination": "https://datalix-backend.duckdns.org/:path*"
     },
     {
       "source": "/((?!api/).*)",
